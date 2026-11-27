@@ -123,6 +123,7 @@
     <?php if (!empty($visits) && env('FF_COUNTER', '1') === '1'): ?>
     <p class="visits"><span class="visits-ico" aria-hidden="true">✝</span><strong><?= number_format($visits[1]) ?></strong> <?= e(t('visitas')) ?></p>
     <?php endif; ?>
+    <p><a href="https://omni-hosting.com/?ref=bibliafacil" rel="noopener">by Átomo</a></p>
 </footer>
 
 <script>window.BF_T = <?= json_encode(\Biblia\Core\I18n::all(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;window.BF_LANG = <?= json_encode(lang()) ?>;</script>
