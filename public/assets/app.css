@@ -429,6 +429,8 @@ a.crumb:hover { color: var(--brand); }
     font-family: var(--sans);
 }
 .footer p { margin: .2rem 0; }
+.footer svg { width: 1em; height: 1em; vertical-align: -.16em; margin-right: .2em; }
+.footer a svg { stroke-width: 2.2; }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 560px) {
