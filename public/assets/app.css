@@ -212,7 +212,8 @@ a.crumb:hover { color: var(--brand); }
 .share-tg { background: #229ed9; }
 .share-x { background: #14171a; color: #fff; }
 .share-fb { background: #1877f2; color: #fff; }
-.share-cp { background: var(--card, #fff); }
+.share-cp { background: var(--card, #fff); color: var(--ink, #1d2733); }
+.share-btn svg { width: 22px; height: 22px; display: block; }
 .share-preview { display: block; max-width: 100%; height: auto; aspect-ratio: 1200 / 630; margin: 0 auto; border-radius: 12px; box-shadow: 0 4px 18px rgba(0, 0, 0, .2); }
 .chip {
     display: inline-block; padding: .2rem .55rem; margin: .15rem;
