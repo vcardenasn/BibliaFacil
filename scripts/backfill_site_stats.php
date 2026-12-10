@@ -8,7 +8,7 @@
 // Uso:
 //   php scripts/backfill_site_stats.php [--dry] [--limit=N]
 
-require __DIR__ . '/../bootstrap.php';
+require_once __DIR__ . '/../bootstrap.php';
 
 // STDERR no existe en SAPI web: redirigir a la salida HTTP.
 if (PHP_SAPI !== 'cli' && !defined('STDERR')) {

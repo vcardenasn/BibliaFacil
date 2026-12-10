@@ -3,7 +3,7 @@
 // Solo corre con ?key=<SITE_STATS_KEY>; ?dry=1 previsualiza, ?limit=N limita.
 // TEMPORAL — borrar cuando el histórico esté importado.
 
-require __DIR__ . '/../bootstrap.php';
+require_once __DIR__ . '/../bootstrap.php';
 
 header('Content-Type: text/plain; charset=utf-8');
 header('X-Robots-Tag: noindex');
@@ -16,4 +16,4 @@ if ($expected === '' || !hash_equals($expected, (string) ($_GET['key'] ?? ''))) 
 }
 
 echo "backfill " . (isset($_GET['dry']) ? '(dry-run)' : '(import)') . " — " . date('Y-m-d H:i:s') . "\n\n";
-require __DIR__ . '/../scripts/backfill_site_stats.php';
+require_once __DIR__ . '/../scripts/backfill_site_stats.php';
