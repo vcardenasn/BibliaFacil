@@ -10,13 +10,23 @@
 
 require __DIR__ . '/../bootstrap.php';
 
-$args = $argv;
-$dry = in_array('--dry', $args, true);
-$limit = 0;
-foreach ($args as $a) {
-    if (str_starts_with($a, '--limit=')) {
-        $limit = (int) substr($a, 8);
+// STDERR no existe en SAPI web: redirigir a la salida HTTP.
+if (PHP_SAPI !== 'cli' && !defined('STDERR')) {
+    define('STDERR', fopen('php://output', 'w'));
+}
+
+if (PHP_SAPI === 'cli') {
+    $args = $argv;
+    $dry = in_array('--dry', $args, true);
+    $limit = 0;
+    foreach ($args as $a) {
+        if (str_starts_with($a, '--limit=')) {
+            $limit = (int) substr($a, 8);
+        }
     }
+} else {
+    $dry = isset($_GET['dry']);
+    $limit = (int) ($_GET['limit'] ?? 0);
 }
 
 $cfg = static fn (string $k): string => (string) ($_ENV[$k] ?? getenv($k) ?: '');
