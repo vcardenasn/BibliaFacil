@@ -89,7 +89,6 @@ foreach (array_chunk($events, 40) as $i => $batch) {
     ]);
     $resp = curl_exec($ch);
     $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
     $data = json_decode((string) $resp, true) ?: [];
     foreach ($tot as $k => $v) {
         $tot[$k] += (int) ($data[$k] ?? 0);
