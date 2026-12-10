@@ -127,20 +127,26 @@ function view(string $name, array $data = []): void
     \Biblia\Core\Metrics::session();
     \Biblia\Core\Metrics::bump('pv', $name);
     \Biblia\Core\Metrics::bump($crawler ? 'pv_crawler' : 'pv_other', $name);
+
+    // EPIC 29 — Site Stats: push en paralelo a las métricas locales.
+    \Biblia\Core\SiteStats::record('view_page', $name, 'web');
     if (!empty($data['version']['code'])) {
         \Biblia\Core\Metrics::bump('ver', $data['version']['code']);
     }
     if ($name === 'reader' && !empty($data['book']['slug'])) {
         \Biblia\Core\Metrics::bump('cap', $data['version']['code'] . ':' . $data['book']['slug'] . ':' . ($data['chapter'] ?? 0));
+        \Biblia\Core\SiteStats::record('view_entity', 'cap/' . $data['version']['code'] . ':' . $data['book']['slug'] . ':' . ($data['chapter'] ?? 0), 'web');
     }
     if ($name === 'search' && ($data['q'] ?? '') !== '' && !$crawler) {
         \Biblia\Core\Metrics::bump('search_submit', $data['version']['code'] ?? '');
     }
     if ($name === 'plan' && !empty($data['slug']) && !$crawler) {
         \Biblia\Core\Metrics::bump('plan_open', $data['slug']);
+        \Biblia\Core\SiteStats::record('view_entity', 'plan/' . $data['slug'], 'web');
     }
     if ($name === 'juego' && !empty($data['slug'])) {
         \Biblia\Core\Metrics::bump('game', $data['slug']);
+        \Biblia\Core\SiteStats::record('view_entity', 'game/' . $data['slug'], 'web');
     }
 
     $meta = \Biblia\Core\Seo::build($name, $data); // EPIC 18 — meta dinámico por vista

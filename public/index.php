@@ -20,6 +20,12 @@ if ($scriptDir !== '' && str_starts_with($path, $scriptDir)) {
 }
 $seg = $path === '' ? [] : explode('/', $path);
 
+// EPIC 29 — Site Stats: llegada referida por ?ref=<sitio> desde otro portal.
+$entryRef = strtolower((string) ($_GET['ref'] ?? ''));
+if (preg_match('/^[a-z0-9_]{1,40}$/', $entryRef)) {
+    \Biblia\Core\SiteStats::record('entry', $seg[0] ?? null, $entryRef);
+}
+
 $notFound = function (string $msg = 'Página no encontrada.') use ($versions, $seg): void {
     http_response_code(404);
     $segment = (string) ($seg[0] ?? '');
@@ -214,6 +220,8 @@ if (($seg[0] ?? '') === 'buscar') {
     $results = ($version && $q !== '') ? $repo->search((int) $version['id'], $q) : [];
     if ($q !== '' && !\Biblia\Core\Metrics::isKnownCrawler((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''))) {
         \Biblia\Core\Metrics::bump('search_r', ($version['code'] ?? 'unknown') . ':' . ($results === [] ? 'empty' : 'hit'));
+        // EPIC 29 — Site Stats.
+        \Biblia\Core\SiteStats::record('search', 'v/' . ($version['code'] ?? 'unknown'), $results === [] ? 'miss' : 'hit');
     }
     view('search', [
         'title' => t('Buscar'),
@@ -461,6 +469,7 @@ if (($seg[0] ?? '') === 'comparar') {
         exit;
     }
     \Biblia\Core\Metrics::bump('cmp', $va['code'] . '>' . $vb['code']);
+    \Biblia\Core\SiteStats::record('view_entity', 'cmp/' . $va['code'] . '_' . $vb['code'], 'web');
     $navA = $repo->chapterNav($va, $cbook, $cch);
     $cmpNav = ['prev' => null, 'next' => null];
     foreach (['prev', 'next'] as $dir) {
