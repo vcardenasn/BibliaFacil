@@ -134,6 +134,7 @@
 <?php endforeach; ?>
 <?php if (\Biblia\Core\FeatureFlags::enabled('FF_PWA')): ?>
 <script src="<?= e(asset('sw-register.js')) ?>"></script>
+<script src="<?= e(asset('site-stats.js')) ?>" defer></script>
 <?php endif; ?>
 </body>
 </html>
