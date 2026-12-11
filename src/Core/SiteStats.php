@@ -26,6 +26,7 @@ final class SiteStats
             'ref' => $ref !== null ? substr($ref, 0, 40) : null,
             'device' => self::device($_SERVER['HTTP_USER_AGENT'] ?? ''),
             'ip_hash' => hash('sha256', $salt . ($_SERVER['REMOTE_ADDR'] ?? 'cli')),
+            'cc' => Geo::country(),
             'event_at' => gmdate('Y-m-d H:i:s'),
         ];
         if (!self::$registered) {
